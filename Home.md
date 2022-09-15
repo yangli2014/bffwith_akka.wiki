@@ -15,5 +15,14 @@ During the test, the API server and BFF have been tested were running from Intel
 ![bff_akka](https://user-images.githubusercontent.com/9009178/190507387-e660102e-0a29-4ced-a33c-e0a24360000c.png)
 * BFF implemented with Spring boot web flux: I have to add ```-Xms1g -Xmx4g``` as VM parameters to the Java application config in the Intellij otherwise during the test the server will get an OOM error.
 
+![bff_spring](https://user-images.githubusercontent.com/9009178/190508513-de585997-e5ad-4249-9b4d-7872ebdc98c9.png)
+
+When I tried to increase the throughput, the HTTP request error rate increased.
+
+![bff_spring_error](https://user-images.githubusercontent.com/9009178/190508693-0ff2e888-7537-464f-9773-469a4f756a3d.png)
+
+## Conclusion:
+* Although the Akka HTTP version of the BFF has a little bit better performance on the response time, it has much better throughput compared to the Spring boot web flux version.
+* The Akka HTTP version also has much better back pressure management to reduce the stress on itself and the backend REST API server.  
 
 
